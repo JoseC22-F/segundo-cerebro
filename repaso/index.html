@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repaso diario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clínico y sereno; una herramienta de estudio diaria, sin ruido
+   IDEA: la ficha de estudio de bolsillo, recorrida de a una
+   PICTURE: la tarjeta activa, grande, con su pie de autocalificación
+   COLOUR and TYPE: blanco y tinta, campo petróleo; rojo/ámbar/verde solo para calificar; Instrument Sans + Atkinson Hyperlegible
+   LAYOUT: una columna de 760px; pestañas arriba, acciones fijas abajo al alcance del pulgar */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f3,#0c1214);--paper:light-dark(#fff,#141c1f);--ink:light-dark(#12181b,#e6edef);--mute:light-dark(#55636a,#98a7ac);--line:light-dark(#d8e0e3,#26343a);
+--brand:light-dark(#0b5c74,#0d4d61);--on:#f2fafc;--acc:light-dark(#0b5c74,#72c4dc);--lite:light-dark(#79b4c6,#2f7f97);--track:light-dark(#e3eaed,#1f2a2e);
+--bad:light-dark(#b3303a,#ff8c94);--badbg:light-dark(#fbeaeb,#371c1f);--mid:light-dark(#995a00,#f3ba5c);--midbg:light-dark(#fbf1de,#362b14);--ok:light-dark(#1a7843,#70d79b);--okbg:light-dark(#e5f4eb,#14301f);--newc:light-dark(#8fcaa6,#2f6e4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.tabs a,.num,.figs b{font-family:"Instrument Sans",system-ui,sans-serif}
+.top{background:var(--brand);color:var(--on)}
+.top .in{max-width:760px;margin:auto;padding:22px 16px 0}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+.sub{margin:6px 0 14px;font-size:15px;opacity:.88}
+.pill{font-size:13px;padding:5px 10px;border-radius:99px;background:rgb(255 255 255/.14);white-space:nowrap}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{flex:1 0 auto;text-align:center;color:var(--on);text-decoration:none;padding:11px 12px;min-height:44px;font-weight:600;font-size:15px;border-radius:10px 10px 0 0;opacity:.82}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+.tabs a:focus-visible,.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:760px;margin:auto;padding:18px 16px 40px}
+h2{font-size:22px;line-height:1.15;margin:28px 0 10px;text-wrap:balance}
+h2:first-child{margin-top:4px}
+.muted{color:var(--mute)}.small{font-size:15px}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.55;cursor:default}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+/* plan */
+.date{margin:0 0 4px;color:var(--mute);font-size:15px}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:2px 0 14px}
+.num{font-size:clamp(56px,15vw,84px);font-weight:700;line-height:.95;color:var(--acc)}
+.big span:last-child{font-size:19px;font-weight:700}
+.stk{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--track)}
+.stk i{display:block;height:100%}
+.legend{list-style:none;padding:0;margin:12px 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:6px 14px;font-size:15px}
+.legend li{display:flex;align-items:center;gap:8px}.legend b{margin-left:auto}
+.dot{width:12px;height:12px;border-radius:3px;flex:none}
+.k-f{background:var(--bad)}.k-p{background:var(--mid)}.k-m{background:var(--brand)}.k-a{background:var(--lite)}.k-n{background:var(--newc)}.k-t{background:var(--track);box-shadow:inset 0 0 0 1.5px var(--mute)}.k-l{background:var(--lite)}
+.note{font-size:15px;padding:10px 14px;border-radius:12px;background:var(--midbg);color:var(--ink);margin:14px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 2px 0;font-size:15px;color:var(--mute)}.facts b{color:var(--ink)}
+details.how{margin-top:22px}details.how summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details.how ol{padding-left:1.2em;margin:4px 0;font-size:16px}details.how li{margin:6px 0}
+/* sesión */
+.prog{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;color:var(--mute);margin-bottom:8px;flex-wrap:wrap}
+.prog strong{color:var(--ink)}
+.pbar{height:6px;background:var(--track);border-radius:3px;overflow:hidden;margin-bottom:14px}.pbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.link{background:none;border:0;color:var(--acc);font:600 15px "Instrument Sans",sans-serif;cursor:pointer;min-height:44px;padding:0 4px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 20px 24px;box-shadow:0 14px 34px -22px rgb(0 0 0/.35);min-height:46vh;animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.pbar i{transition:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--track);color:var(--mute);white-space:nowrap}
+.chip.f{background:var(--badbg);color:var(--bad)}.chip.p,.chip.fin{background:var(--midbg);color:var(--mid)}.chip.n{background:var(--okbg);color:var(--ok)}
+.q{font-size:clamp(19px,4.8vw,23px);line-height:1.45}
+.ans{margin-top:20px;padding-top:16px;border-top:2px dashed var(--line);font-size:18px}
+.lab{font:700 13px "Instrument Sans",sans-serif;color:var(--acc);margin-bottom:6px}
+.card img,.item img{max-width:100%;height:auto;border-radius:10px;display:block;margin:10px 0;background:#fff}
+.q ul,.q ol,.ans ul,.ans ol,.item ul,.item ol{padding-left:1.3em;margin:.35em 0}
+.q p,.ans p{margin:.4em 0}
+.act{position:sticky;bottom:0;padding:12px 0 14px;margin-top:4px;background:linear-gradient(to top,var(--bg) 72%,transparent);display:grid;gap:8px;z-index:2}
+.act.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gb{flex-direction:column;gap:1px;min-height:60px;padding:8px 4px;border-width:2px}
+.gb small{font:400 13px "Atkinson Hyperlegible",sans-serif;opacity:.9}
+.g-i{background:var(--badbg);color:var(--bad);border-color:currentColor}
+.g-r{background:var(--midbg);color:var(--mid);border-color:currentColor}
+.g-c{background:var(--okbg);color:var(--ok);border-color:currentColor}
+.keys{text-align:center;font-size:13px;color:var(--mute);margin:2px 0 0}
+@media(hover:none){.keys{display:none}}
+/* figuras */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin:8px 0 6px}
+.figs div{padding:12px 10px 12px 0;font-size:14px;color:var(--mute)}
+.figs b{display:block;font-size:clamp(24px,6vw,32px);line-height:1.1;color:var(--ink)}
+@media(max-width:520px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.drow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.6em;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.drow .n{text-align:right;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:520px){.drow{grid-template-columns:minmax(0,1fr) 4.4em}.drow .stk{grid-column:1/-1;grid-row:2}}
+.cols{display:flex;align-items:flex-end;gap:3px;height:110px;border-bottom:1px solid var(--line);margin-top:8px}
+.cols i{flex:1;background:var(--lite);border-radius:3px 3px 0 0;min-height:2px}.cols i.t{background:var(--acc)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.frow{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:15px;padding:4px 0}
+.frow .bar{height:10px;border-radius:5px;background:var(--acc)}.frow b{text-align:right;font-variant-numeric:tabular-nums}
+/* explorar */
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+@media(max-width:600px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}}
+input,select,textarea{font:16px "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.item .q{font-size:17px}.item .ans{font-size:16px;margin-top:12px;padding-top:12px}
+.item .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+/* ajustes */
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;min-width:56px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 16px "Instrument Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:4px 16px;margin-top:8px}
+.dlist label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.dlist input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--brand)}
+.dlist span.c{margin-left:auto;color:var(--mute);font-size:14px}
+.danger{color:var(--bad);border-color:currentColor}
+.loading{padding:40px 0;text-align:center;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="row"><div><h1>Repaso diario</h1><p class="sub">Banco de preguntas de residencia · <span id="total">1.789</span> tarjetas</p></div><span class="pill" id="sync" role="status">Cargando…</span></div>
+  <nav class="tabs" aria-label="Secciones"><a href="#hoy">Hoy</a><a href="#progreso">Progreso</a><a href="#explorar">Explorar</a><a href="#ajustes">Ajustes</a></nav>
+</div></header>
+<main id="main"><p class="loading" id="loadmsg">Cargando tarjetas…</p></main>
+<script src="cards.js"></script>
+<script>
+{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN=n=>Number(n).toLocaleString('es-CO');
+const INT=[1,3,7,15,30,60,120];
+const SEV={c:0,r:1,i:2};
+const worse=(a,b)=>a==null?b:(SEV[b]>SEV[a]?b:a);
+const DEF={daily:50,minNew:20,order:'mix',decks:null,exam:'',t:0};
+const LS='repaso-residencia-v1';
+const KIND={n:'Nueva',f:'Repaso · fallada',p:'Repaso · a medias',m:'Repaso',a:'Repaso adelantado'};
+let CARDS=[],BYID=new Map(),DECKS=[],DECKOF={},KEYDECK={};
+let S={cards:{},settings:{...DEF},sess:null,log:{}};
+let DB=null,BASE=null,syncSt='local',revealed=false,lockUntil=0,undo=[],ready=false;
+let view='hoy',ex={q:'',deck:'',st:'',lim:25,open:new Set()},resetArm=0,flushing=false,again=false,flushT=null;
+const dirty=new Set();
+
+/* ---------- fechas (día local) ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dayNum=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+const today=()=>dayNum(todayStr());
+const numStr=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())};
+const fmtDate=(n,o)=>new Date(n*864e5).toLocaleDateString('es-CO',{timeZone:'UTC',...o});
+const fmtD=d=>d<=0?'hoy':d===1?'mañana':d<14?`en ${d} días`:d<60?`en ${Math.round(d/7)} sem`:`en ${Math.round(d/30)} meses`;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const slug=s=>'d-'+norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+/* ---------- HTML seguro de las tarjetas ---------- */
+const OKT=new Set(['B','STRONG','I','EM','U','BR','DIV','P','UL','OL','LI','SUB','SUP','IMG']);
+function clean(n){for(const c of [...n.childNodes]){if(c.nodeType===1){clean(c);if(!OKT.has(c.tagName)){c.replaceWith(...c.childNodes);continue}
+  const src=c.getAttribute('src')||'';for(const a of [...c.attributes])c.removeAttribute(a.name);
+  if(c.tagName==='IMG'){if(/^media\/img\d+\.jpg$/.test(src)){c.setAttribute('src',src);c.setAttribute('alt','Imagen de la tarjeta');c.setAttribute('loading','lazy')}else c.remove()}}
+  else if(c.nodeType!==3)c.remove()}}
+function frag(h){const t=document.createElement('template');t.innerHTML=h;clean(t.content);return t.content}
+function fillHtml(root){for(const el of root.querySelectorAll('[data-h]')){const [w,id]=el.dataset.h.split(':');const c=BYID.get(id);if(c)el.replaceChildren(frag(w==='q'?c.f:c.b))}}
+
+/* ---------- algoritmo ---------- */
+// estado de tarjeta: [nivel, díaVence, fallos, vistas, aMedias, últimaNota, marcaTiempo]
+function sched(p,w){const T=today();let [lv,du,la,re,pa]=p||[0,0,0,0,0];re++;
+  if(w==='c'){lv=Math.min(lv+1,6);du=T+INT[lv]}
+  else if(w==='r'){lv=Math.max(lv-1,0);du=T+2;pa++}
+  else{lv=0;du=T+1;la++}
+  return [lv,du,la,re,pa,w,Date.now()]}
+const seen=id=>{const s=S.cards[id];return !!(s&&s[3])};
+function status(id){const s=S.cards[id];if(!s||!s[3])return 'new';if(s[5]==='i')return 'fail';if(s[5]==='r')return 'part';return s[0]>=4?'master':'learn'}
+function kindOf(id){const s=S.cards[id];if(!s||!s[3])return 'n';if(s[1]>today())return 'a';return s[5]==='i'?'f':s[5]==='r'?'p':'m'}
+const pool=()=>{const ds=S.settings.decks;return ds?CARDS.filter(c=>ds.includes(c.deck)):CARDS};
+function pick(n,exclude,shuf=true){const T=today(),fresh=[],due=[],ahead=[];
+  for(const c of pool()){if(exclude&&exclude.has(c.id))continue;const s=S.cards[c.id];if(!s||!s[3])fresh.push(c);else if(s[1]<=T)due.push(c);else ahead.push(c)}
+  const pr=c=>{const s=S.cards[c.id];return (s[5]==='i'?0:s[5]==='r'?1:2)*1e6-Math.min((T-s[1])/INT[s[0]],999)*1e3+s[0]};
+  due.sort((a,b)=>pr(a)-pr(b));
+  ahead.sort((a,b)=>S.cards[a.id][1]-S.cards[b.id][1]||S.cards[a.id][0]-S.cards[b.id][0]);
+  if(S.settings.order==='deck')fresh.sort((a,b)=>a.di-b.di||a.o-b.o);else if(shuf)shuffle(fresh);
+  let nNew=Math.min(fresh.length,S.settings.minNew,n),nRev=Math.min(due.length,n-nNew);nNew=Math.min(fresh.length,n-nRev);
+  const list=[...due.slice(0,nRev),...fresh.slice(0,nNew)];
+  if(list.length<n)list.push(...ahead.slice(0,n-list.length));
+  return {list:list.map(c=>c.id),late:due.length-nRev,fresh:fresh.length}}
+function order(ids){return S.settings.order==='mix'?shuffle(ids):ids}
+function newSession(){const p=pick(S.settings.daily,null);const q=order(p.list),k={};for(const id of q)k[id]=kindOf(id);
+  return {date:todayStr(),q,i:0,fin:[],fi:0,pre:{},g:{},first:{},k,extra:0,t:Date.now()}}
+const live=()=>!!(S.sess&&S.sess.date===todayStr());
+const cur=()=>{const s=S.sess;if(!live())return null;return s.i<s.q.length?s.q[s.i]:s.fi<s.fin.length?s.fin[s.fi]:null};
+function grade(g){const id=cur();if(!id||Date.now()<lockUntil)return;lockUntil=Date.now()+350;
+  const s=S.sess,L0=S.log[s.date];
+  undo.push({id,card:S.cards[id]?S.cards[id].slice():null,sess:JSON.stringify(s),log:L0?JSON.stringify(L0):null});if(undo.length>30)undo.shift();
+  if(!(id in s.pre))s.pre[id]=S.cards[id]?S.cards[id].slice():null;
+  const first=!(id in s.first);if(first)s.first[id]=g;
+  const w=worse(s.g[id],g);s.g[id]=w;
+  if(g==='r')s.fin.push(id);
+  S.cards[id]=sched(s.pre[id],w);
+  if(s.i<s.q.length)s.i++;else s.fi++;
+  const L=S.log[s.date]||(S.log[s.date]={n:0,c:0,i:0,r:0,a:0,nw:0});
+  L.a++;if(first){L.n++;L[g]++;if(!s.pre[id]||!s.pre[id][3])L.nw++}L.t=Date.now();
+  s.t=Date.now();markCard(id);markMeta();revealed=false;render();topOfCard()}
+function doUndo(){const u=undo.pop();if(!u)return;
+  S.cards[u.id]=u.card?[...u.card.slice(0,6),Date.now()]:[0,0,0,0,0,'n',Date.now()];
+  S.sess=JSON.parse(u.sess);S.sess.t=Date.now();
+  if(u.log){S.log[S.sess.date]=JSON.parse(u.log);S.log[S.sess.date].t=Date.now()}else if(S.log[S.sess.date])S.log[S.sess.date]={n:0,c:0,i:0,r:0,a:0,nw:0,t:Date.now()};
+  markCard(u.id);markMeta();revealed=true;render()}
+function preview(id,g){if(g==='r')return 'al final de hoy';const s=S.sess,base=(id in s.pre)?s.pre[id]:(S.cards[id]||null);return fmtD(sched(base,worse(s.g[id],g))[1]-today())}
+function start(){if(!ready||syncSt==='loading')return;if(!live()){S.sess=newSession();undo=[];markMeta()}revealed=false;render()}
+function addMore(n){const s=S.sess;const p=pick(n,new Set(s.q));if(!p.list.length)return;const add=order(p.list);for(const id of add)s.k[id]=kindOf(id);
+  s.q.push(...add);s.extra=(s.extra||0)+add.length;s.t=Date.now();markMeta();revealed=false;render()}
+function rebuild(){const s=S.sess;const done=s.q.slice(0,s.i);const need=Math.max(0,S.settings.daily+(s.extra||0)-done.length);
+  const p=pick(need,new Set(done));const rest=order(p.list);for(const id of rest)s.k[id]=kindOf(id);s.q=done.concat(rest);s.t=Date.now();markMeta()}
+
+/* ---------- guardado: local + cuenta (db) ---------- */
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function loadLocal(){try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x&&typeof x.cards==='object'){S.cards=x.cards||{};S.settings={...DEF,...(x.settings||{})};S.sess=x.sess||null;S.log=x.log||{}}}catch(e){}}
+const SYNC={local:'Guardado solo en este navegador',loading:'Cargando tu progreso…',ok:'Progreso guardado en tu cuenta',saving:'Guardando…',retry:'Sin conexión: se guardará al volver',error:'No se pudo guardar en tu cuenta'};
+function setSync(s){syncSt=s;const el=$('#sync');if(el)el.textContent=SYNC[s];const b=$('#startbtn');if(b){b.disabled=s==='loading';b.textContent=s==='loading'?'Cargando tu progreso…':b.dataset.label}}
+function markCard(id){const c=BYID.get(id);if(c)dirty.add(slug(c.deck));touch()}
+function markMeta(){dirty.add('meta');touch()}
+function touch(){saveLocal();if(!DB)return;clearTimeout(flushT);flushT=setTimeout(flush,1200);if(syncSt!=='retry')setSync('saving')}
+function body(k){if(k==='meta')return {settings:S.settings,sess:S.sess,log:S.log,v:1};const deck=KEYDECK[k],s={};for(const id of DECKOF[deck]||[])if(S.cards[id])s[id]=S.cards[id];return {deck,s}}
+async function flush(){if(!DB)return;if(flushing){again=true;return}flushing=true;
+  try{while(dirty.size){const k=dirty.values().next().value;dirty.delete(k);try{await DB.collection(BASE).doc(k).set(body(k))}catch(e){dirty.add(k);throw e}}setSync('ok')}
+  catch(e){const c=e&&e.code;if(c==='unavailable'||c==='resource_exhausted'||!c){setSync('retry');setTimeout(flush,5000+Math.random()*4000)}else setSync('error')}
+  finally{flushing=false;if(again){again=false;clearTimeout(flushT);flushT=setTimeout(flush,600)}}}
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms))]);
+const waitClaude=async()=>!!(window.claude&&typeof window.claude.use==='function');
+async function initDb(){setSync('loading');if(!await waitClaude()){setSync('local');return}
+  try{const [db,user]=await withTimeout(Promise.all([claude.use('db'),claude.use('user')]),10000);
+    if(!db||!user){setSync('local');return}
+    const uid=await withTimeout(user.id(),10000);if(!uid){setSync('local');return}
+    DB=db;BASE='data/users/'+uid;await pull();
+  }catch(e){if(!DB)setSync('local');else setSync('retry')}}
+async function pull(){const snap=await withTimeout(DB.collection(BASE).get(),10000);let push=false,changed=false;const remoteT={};
+  for(const d of snap.docs){if(!d.exists)continue;let b;try{b=JSON.parse(JSON.stringify(d.data()))}catch(e){continue}
+    if(d.id==='meta'){const r=mergeMeta(b);push=push||r.push;changed=changed||r.changed;continue}
+    if(b&&b.s&&typeof b.s==='object')for(const [id,st] of Object.entries(b.s)){if(!BYID.has(id)||!Array.isArray(st)||st.length<7)continue;remoteT[id]=st[6]||0;
+      const l=S.cards[id];if(!l||(st[6]||0)>(l[6]||0)){S.cards[id]=st;changed=true}}}
+  if(!snap.docs.some(d=>d.exists&&d.id==='meta'))push=true;
+  for(const id in S.cards){const c=BYID.get(id);if(c&&(S.cards[id][6]||0)>(remoteT[id]||0))dirty.add(slug(c.deck))}
+  if(push)dirty.add('meta');
+  saveLocal();if(dirty.size){flush()}else setSync('ok');
+  if(changed){revealed=false;if(ready)render()}}
+function mergeMeta(b){let push=false,changed=false;
+  if(b.settings&&typeof b.settings==='object'){if((b.settings.t||0)>(S.settings.t||0)){S.settings={...DEF,...b.settings};changed=true}else if((S.settings.t||0)>(b.settings.t||0))push=true}
+  const rs=b.sess;
+  if(rs&&typeof rs.date==='string'&&Array.isArray(rs.q)){const ls=S.sess;
+    if(!ls||rs.date>ls.date||(rs.date===ls.date&&(rs.t||0)>(ls.t||0))){S.sess={fin:[],fi:0,i:0,pre:{},g:{},first:{},k:{},extra:0,...rs};undo=[];changed=true}
+    else if(ls.date>rs.date||(ls.t||0)>(rs.t||0))push=true}
+  else if(S.sess)push=true;
+  const rl=b.log&&typeof b.log==='object'?b.log:{};
+  for(const [d,e] of Object.entries(rl)){if(!/^\d{4}-\d\d-\d\d$/.test(d)||!e||typeof e!=='object')continue;const l=S.log[d];if(!l||(e.t||0)>(l.t||0)){S.log[d]=e;changed=true}else if((l.t||0)>(e.t||0))push=true}
+  for(const d in S.log)if(!rl[d])push=true;
+  return {push,changed}}
+document.addEventListener('visibilitychange',()=>{if(!DB)return;if(document.visibilityState==='hidden'){if(dirty.size){clearTimeout(flushT);flush()}}
+  else if(!dirty.size&&!flushing)pull().catch(()=>{})});
+
+/* ---------- vistas ---------- */
+function topOfCard(){const el=$('.card');if(el){const r=el.getBoundingClientRect();if(r.top<0)window.scrollTo({top:window.scrollY+r.top-12})}}
+function stackBar(parts,total){return `<span class="stk" aria-hidden="true">${parts.filter(p=>p[1]>0).map(p=>`<i class="${p[0]}" style="width:${(p[1]/Math.max(total,1)*100).toFixed(2)}%"></i>`).join('')}</span>`}
+function streak(){let d=today(),n=0;const has=x=>{const e=S.log[numStr(x)];return e&&e.n>0};if(!has(d))d--;while(has(d)){n++;d--}return n}
+function vPlan(){const P=pool();if(!P.length)return `<div class="paper"><h2>No hay especialidades elegidas</h2><p>Elige al menos una en <a href="#ajustes">Ajustes</a>.</p></div>`;
+  const p=pick(S.settings.daily,null,false),k={n:0,f:0,p:0,m:0,a:0};for(const id of p.list)k[kindOf(id)]++;
+  const tot=p.list.length,ex=S.settings.exam?dayNum(S.settings.exam)-today():null,sk=streak(),seenN=P.filter(c=>seen(c.id)).length;
+  const lg=[['k-f','Falladas',k.f],['k-p','A medias',k.p],['k-m','Programadas',k.m],['k-a','Adelantadas',k.a],['k-n','Nuevas',k.n]].filter(x=>x[2]>0);
+  const label=syncSt==='loading'?'Cargando tu progreso…':'Empezar';
+  return `<section class="paper"><p class="date">${esc(fmtDate(today(),{weekday:'long',day:'numeric',month:'long'}))}</p>
+  <div class="big"><span class="num">${tot}</span><span>tarjetas distintas para hoy</span></div>
+  ${stackBar(lg.map(x=>[x[0],x[2]]),tot)}
+  <ul class="legend">${lg.map(x=>`<li><span class="dot ${x[0]}"></span>${x[1]}<b>${x[2]}</b></li>`).join('')}</ul>
+  <button class="btn pri wide" id="startbtn" data-act="start" data-label="Empezar" ${syncSt==='loading'?'disabled':''}>${label}</button>
+  ${p.late>0?`<p class="note">Quedan <b>${fmtN(p.late)}</b> repasos atrasados que no caben hoy; tienen prioridad mañana. Para ponerte al día, sube la meta diaria en <a href="#ajustes">Ajustes</a>.</p>`:''}
+  ${tot<S.settings.daily?`<p class="note">Las especialidades elegidas solo alcanzan para ${tot} tarjetas hoy.</p>`:''}
+  </section>
+  <div class="facts"><span>Racha <b>${sk} ${sk===1?'día':'días'}</b></span><span>Vistas <b>${fmtN(seenN)} de ${fmtN(P.length)}</b></span><span>Nuevas sin ver <b>${fmtN(p.fresh)}</b></span>${ex!=null&&ex>=0?`<span>Examen <b>${ex===0?'hoy':'en '+fmtN(ex)+' días'}</b></span>`:''}</div>
+  ${howTo()}`}
+function howTo(){return `<details class="how"><summary>Cómo se arma tu sesión</summary><ol>
+  <li>Cada día ves ${S.settings.daily} tarjetas <b>distintas</b>. Primero entran los repasos que vencen hoy (falladas, luego a medias, luego programadas), hasta dejar espacio para al menos ${S.settings.minNew} nuevas. El resto se completa con nuevas.</li>
+  <li><b>Incorrecta:</b> vuelve mañana y su nivel se reinicia.</li>
+  <li><b>Repetir:</b> la ves otra vez en el bloque final de hoy. Aunque allí la aciertes, queda como "a medias": baja un nivel y vuelve en 2 días. Si en el bloque final la fallas, cuenta como incorrecta.</li>
+  <li><b>Correcta:</b> sube un nivel y se espacia: 3 → 7 → 15 → 30 → 60 → 120 días. Desde 30 días cuenta como dominada.</li>
+  <li>Si se acumulan repasos, los fallados y los más atrasados pasan primero; los demás esperan al día siguiente.</li></ol></details>`}
+function vCard(){const s=S.sess,id=cur(),c=BYID.get(id),inFin=s.i>=s.q.length;
+  if(!c){s.i<s.q.length?s.i++:s.fi++;return vHoy()}
+  const pend=s.fin.length-s.fi,done=s.i+s.fi,all=s.q.length+s.fin.length;
+  const st=S.cards[id],pre=(id in s.pre)?s.pre[id]:st,lapses=pre?pre[2]:0,kind=s.k[id]||kindOf(id);
+  const chip=inFin?`<span class="chip fin">Bloque final</span>`:`<span class="chip ${kind==='f'?'f':kind==='p'?'p':kind==='n'?'n':''}">${KIND[kind]}</span>`;
+  return `<div class="prog"><span>${inFin?`<strong>Bloque final</strong> · ${s.fi+1} de ${s.fin.length}`:`Tarjeta <strong>${s.i+1}</strong> de ${s.q.length}`}</span>
+   <span>${!inFin&&pend>0?`${pend} para el bloque final · `:''}${undo.length?`<button class="link" data-act="undo">Deshacer</button>`:''}</span></div>
+  <div class="pbar"><i style="width:${(done/Math.max(all,1)*100).toFixed(1)}%"></i></div>
+  <article class="card" aria-live="polite"><div class="chips"><span class="chip">${esc(c.deck)}</span>${chip}${lapses>0?`<span class="chip">Fallada ${lapses} ${lapses===1?'vez':'veces'}</span>`:''}</div>
+   <div class="q" data-h="q:${esc(id)}"></div>
+   ${revealed?`<div class="ans"><div class="lab">Respuesta</div><div data-h="a:${esc(id)}"></div></div>`:''}</article>
+  <div class="act ${revealed?'g3':''}">${revealed?
+   `<button class="btn gb g-i" data-act="g" data-g="i">Incorrecta<small>${preview(id,'i')}</small></button><button class="btn gb g-r" data-act="g" data-g="r">Repetir<small>${preview(id,'r')}</small></button><button class="btn gb g-c" data-act="g" data-g="c">Correcta<small>${preview(id,'c')}</small></button>`
+   :`<button class="btn pri wide" data-act="reveal" style="min-height:56px">Mostrar respuesta</button>`}</div>
+  <p class="keys">${revealed?'Teclas: 1 incorrecta · 2 repetir · 3 correcta · U deshacer':'Espacio para mostrar la respuesta'}</p>`}
+function vDone(){const s=S.sess,L=S.log[s.date]||{n:0,c:0,i:0,r:0},T=today();
+  const tomorrow=pool().filter(c=>{const x=S.cards[c.id];return x&&x[3]&&x[1]<=T+1}).length;
+  const left=pool().filter(c=>!s.q.includes(c.id)).length;
+  const missed=Object.keys(s.g).filter(id=>s.g[id]!=='c');
+  return `<section class="paper"><p class="date">${esc(fmtDate(T,{weekday:'long',day:'numeric',month:'long'}))}</p><h2>Sesión completa</h2>
+  <div class="figs"><div><b>${L.n}</b>tarjetas</div><div><b>${L.n?Math.round(L.c/L.n*100):0}%</b>correctas a la primera</div><div><b>${L.i}</b>incorrectas</div><div><b>${L.r}</b>a repetir</div></div>
+  <p class="small muted">Mañana te esperan <b>${fmtN(tomorrow)}</b> repasos, además de las nuevas.</p>
+  <div class="btns">${left?`<button class="btn pri" data-act="more" data-n="20">Estudiar 20 más</button><button class="btn" data-act="more" data-n="10">10 más</button>`:''}<a class="btn" href="#progreso">Ver progreso</a></div></section>
+  ${missed.length?`<h2>Para releer: falladas y a medias de hoy</h2>${missed.map(itemHtml).join('')}`:''}`}
+function vHoy(){if(!ready)return '';if(live())return cur()?vCard():vDone();return vPlan()}
+const STL={new:'Nueva',learn:'En aprendizaje',part:'A medias',fail:'Fallada',master:'Dominada'};
+function itemHtml(id){const c=BYID.get(id),s=S.cards[id],st=status(id),open=ex.open.has(id);
+  return `<article class="item"><div class="chips"><span class="chip">${esc(c.deck)}</span><span class="chip ${st==='fail'?'f':st==='part'?'p':st==='new'?'n':''}">${STL[st]}</span>${s&&s[3]?`<span class="chip">Vuelve ${fmtD(s[1]-today())}</span>`:''}</div>
+  <div class="q" data-h="q:${esc(id)}"></div>${open?`<div class="ans"><div class="lab">Respuesta</div><div data-h="a:${esc(id)}"></div></div>`:''}
+  <div class="foot"><button class="link" data-act="toggle" data-id="${esc(id)}" aria-expanded="${open}">${open?'Ocultar respuesta':'Ver respuesta'}</button></div></article>`}
+function vProg(){const P=pool(),T=today();const cnt={new:0,learn:0,part:0,fail:0,master:0};for(const c of P)cnt[status(c.id)]++;
+  const seenN=P.length-cnt.new;let sn=0,sc=0;for(let d=T-13;d<=T;d++){const e=S.log[numStr(d)];if(e){sn+=e.n;sc+=e.c}}
+  const rows=DECKS.map(d=>{const ids=DECKOF[d],k={new:0,learn:0,part:0,fail:0,master:0};for(const id of ids)k[status(id)]++;return {d,k,t:ids.length}});
+  const days=[];for(let d=T-20;d<=T;d++){const e=S.log[numStr(d)];days.push(e?e.n:0)}const mx=Math.max(...days,1),tot21=days.reduce((a,b)=>a+b,0),act=days.filter(x=>x).length;
+  const fc=[];for(let i=0;i<7;i++){fc.push(P.filter(c=>{const s=S.cards[c.id];return s&&s[3]&&(i===0?s[1]<=T:s[1]===T+i)}).length)}const fmx=Math.max(...fc,1);
+  let nwSum=0,nwDays=0;for(let d=T-13;d<=T;d++){const e=S.log[numStr(d)];if(e&&e.nw){nwSum+=e.nw;nwDays++}}
+  const rate=nwDays?nwSum/nwDays:S.settings.minNew,eta=cnt.new?Math.ceil(cnt.new/Math.max(rate,1)):0;
+  return `<h2>Tu avance</h2><div class="figs"><div><b>${fmtN(seenN)}</b>vistas de ${fmtN(P.length)}</div><div><b>${fmtN(cnt.master)}</b>dominadas</div><div><b>${sn?Math.round(sc/sn*100)+'%':'—'}</b>aciertos 14 días</div><div><b>${streak()}</b>días de racha</div></div>
+  <p class="small muted">${cnt.new?`Quedan ${fmtN(cnt.new)} nuevas. A ~${Math.round(rate)} nuevas por día terminas de verlas hacia el <b>${esc(fmtDate(T+eta,{day:'numeric',month:'long',year:'numeric'}))}</b>.`:'Ya viste todas las tarjetas de las especialidades elegidas.'}</p>
+  <h2>Por especialidad</h2>
+  <ul class="legend"><li><span class="dot k-m"></span>Dominadas</li><li><span class="dot k-l"></span>En aprendizaje</li><li><span class="dot k-p"></span>A medias</li><li><span class="dot k-f"></span>Falladas</li><li><span class="dot k-t"></span>Nuevas</li></ul>
+  ${rows.map(r=>`<button class="drow" data-act="godeck" data-deck="${esc(r.d)}"><span>${esc(r.d)}</span>${stackBar([['k-m',r.k.master],['k-l',r.k.learn],['k-p',r.k.part],['k-f',r.k.fail]],r.t)}<span class="n">${r.t-r.k.new}/${r.t}</span></button>`).join('')}
+  <h2>Últimos 21 días</h2><p class="small muted">${fmtN(tot21)} tarjetas en ${act} ${act===1?'día':'días'} de estudio${act?` · promedio ${Math.round(tot21/act)} por día`:''}</p>
+  <div class="cols">${days.map((v,i)=>`<i class="${i===20?'t':''}" style="height:${(v/mx*100).toFixed(1)}%" title="${esc(fmtDate(T-20+i,{day:'numeric',month:'short'}))}: ${v}"></i>`).join('')}</div>
+  <div class="axis"><span>${esc(fmtDate(T-20,{day:'numeric',month:'short'}))}</span><span>Hoy</span></div>
+  <h2>Repasos que vencen</h2>${fc.map((v,i)=>`<div class="frow"><span>${i===0?'Hoy':i===1?'Mañana':esc(fmtDate(T+i,{weekday:'short',day:'numeric'}))}</span><div class="bar" style="width:${(v/fmx*100).toFixed(1)}%"></div><b>${v}</b></div>`).join('')}
+  <p class="small muted">"Hoy" incluye los atrasados.</p>`}
+function vEx(){return `<h2>Explorar el banco</h2><div class="filters">
+  <input id="exq" type="search" placeholder="Buscar en preguntas y respuestas" value="${esc(ex.q)}" aria-label="Buscar">
+  <select id="exdeck" aria-label="Especialidad"><option value="">Todas las especialidades</option>${DECKS.map(d=>`<option ${ex.deck===d?'selected':''}>${esc(d)}</option>`).join('')}</select>
+  <select id="exst" aria-label="Estado"><option value="">Todos los estados</option>${[['fail','Falladas'],['part','A medias'],['learn','En aprendizaje'],['master','Dominadas'],['new','Nuevas'],['today','Vistas hoy']].map(o=>`<option value="${o[0]}" ${ex.st===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+  <p class="small muted" id="excount"></p><div id="exlist"></div>`}
+function exList(){const q=norm(ex.q.trim()),todaySet=live()?new Set(Object.keys(S.sess.g)):new Set();
+  let r=CARDS.filter(c=>(!ex.deck||c.deck===ex.deck)&&(!q||c.txt.includes(q))&&(!ex.st||(ex.st==='today'?todaySet.has(c.id):status(c.id)===ex.st)));
+  if(ex.st==='fail'||ex.st==='part')r.sort((a,b)=>(S.cards[b.id][2]+S.cards[b.id][4])-(S.cards[a.id][2]+S.cards[a.id][4]));
+  $('#excount').textContent=`${fmtN(r.length)} ${r.length===1?'tarjeta':'tarjetas'}`;
+  const el=$('#exlist');el.innerHTML=r.slice(0,ex.lim).map(c=>itemHtml(c.id)).join('')+(r.length>ex.lim?`<button class="btn wide" data-act="exmore">Mostrar más</button>`:'');fillHtml(el)}
+function vSet(){const st=S.settings,s=S.sess,cnt=d=>DECKOF[d].length;
+  const seg=(k,vals,fmt)=>`<div class="seg" role="group">${vals.map(v=>`<button data-act="set" data-k="${k}" data-v="${v}" aria-pressed="${String(st[k])===String(v)}">${fmt?fmt(v):v}</button>`).join('')}</div>`;
+  const canRe=live()&&s.i<s.q.length;
+  return `<h2>Meta diaria</h2><p class="small muted">Tarjetas distintas por día (los repetidos del bloque final no cuentan).</p>${seg('daily',[50,60,75,100])}
+  <h2>Mínimo de nuevas por día</h2><p class="small muted">El resto del cupo lo usan los repasos que vencen.</p>${seg('minNew',[10,15,20,30,40])}
+  <h2>Orden de las nuevas</h2>${seg('order',['mix','deck'],v=>v==='mix'?'Mezcladas':'Por especialidad')}
+  <h2>Especialidades</h2><div class="btns" style="margin-top:0"><button class="btn" data-act="decks" data-v="all">Todas</button><button class="btn" data-act="decks" data-v="none">Ninguna</button></div>
+  <div class="dlist">${DECKS.map(d=>`<label><input type="checkbox" data-deck="${esc(d)}" ${!st.decks||st.decks.includes(d)?'checked':''}>${esc(d)}<span class="c">${cnt(d)}</span></label>`).join('')}</div>
+  <h2>Fecha del examen</h2><input type="date" id="exam" value="${esc(st.exam||'')}" style="max-width:16em" aria-label="Fecha del examen">
+  ${canRe?`<h2>Sesión de hoy</h2><p class="small muted">Los cambios aplican desde la próxima sesión. Puedes rehacer ya las ${s.q.length-s.i} tarjetas que te faltan hoy.</p><button class="btn" data-act="rebuild">Rehacer lo pendiente de hoy</button>`:''}
+  <h2>Tu progreso</h2><p class="small">${esc(SYNC[syncSt])}.${DB?' Lo ves igual en el celular y en el computador.':' Para no perderlo, copia un respaldo de vez en cuando.'}</p>
+  <div class="btns"><button class="btn" data-act="export">Copiar respaldo</button></div>
+  <label class="small muted" for="imp" style="display:block;margin-top:14px">Pegar un respaldo para combinarlo con tu progreso actual</label>
+  <textarea id="imp" placeholder="Pega aquí el texto del respaldo"></textarea>
+  <div class="btns"><button class="btn" data-act="import">Combinar respaldo</button></div><p class="small" id="impmsg" role="status"></p>
+  <h2>Empezar de cero</h2><button class="btn danger" data-act="reset">${resetArm>Date.now()?'Toca otra vez para borrar todo':'Borrar todo el progreso'}</button>`}
+const VIEWS={hoy:vHoy,progreso:vProg,explorar:vEx,ajustes:vSet};
+function render(){for(const a of document.querySelectorAll('.tabs a')){if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  if(!ready)return;const m=$('#main');m.innerHTML=VIEWS[view]();fillHtml(m);if(view==='explorar')exList();setSync(syncSt)}
+function route(){const h=location.hash.slice(1);view=VIEWS[h]?h:'hoy';render()}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='start')start();
+  else if(a==='reveal'){revealed=true;lockUntil=Date.now()+300;render()}
+  else if(a==='g')grade(b.dataset.g);
+  else if(a==='undo')doUndo();
+  else if(a==='more')addMore(+b.dataset.n);
+  else if(a==='toggle'){const id=b.dataset.id;ex.open.has(id)?ex.open.delete(id):ex.open.add(id);const it=b.closest('.item'),tmp=document.createElement('div');tmp.innerHTML=itemHtml(id);fillHtml(tmp);it.replaceWith(tmp.firstElementChild)}
+  else if(a==='exmore'){ex.lim+=25;exList()}
+  else if(a==='godeck'){ex.deck=b.dataset.deck;ex.st='';ex.q='';ex.lim=25;location.hash='explorar'}
+  else if(a==='set'){const k=b.dataset.k,v=b.dataset.v;S.settings[k]=k==='order'?v:+v;S.settings.t=Date.now();markMeta();render()}
+  else if(a==='decks'){S.settings.decks=b.dataset.v==='all'?null:[];S.settings.t=Date.now();markMeta();render()}
+  else if(a==='rebuild'){rebuild();location.hash='hoy'}
+  else if(a==='export'){const txt=JSON.stringify({app:'repaso-residencia',v:1,cards:S.cards,log:S.log,settings:S.settings});
+    const done=()=>{$('#impmsg').textContent='Respaldo copiado. Pégalo en una nota o un correo para guardarlo.'};
+    const fail=()=>{const t=$('#imp');t.value=txt;t.select();$('#impmsg').textContent='No se pudo copiar automáticamente: el respaldo quedó en el cuadro de arriba, cópialo desde ahí.'};
+    try{navigator.clipboard.writeText(txt).then(done,fail)}catch(err){fail()}}
+  else if(a==='import'){const msg=$('#impmsg');try{const x=JSON.parse($('#imp').value);if(!x||x.app!=='repaso-residencia'||typeof x.cards!=='object')throw 0;let n=0;
+      for(const [id,st] of Object.entries(x.cards)){if(!BYID.has(id)||!Array.isArray(st)||st.length<7)continue;const l=S.cards[id];if(!l||(st[6]||0)>(l[6]||0)){S.cards[id]=st;n++;dirty.add(slug(BYID.get(id).deck))}}
+      for(const [d,e] of Object.entries(x.log||{})){if(/^\d{4}-\d\d-\d\d$/.test(d)&&e&&typeof e==='object'&&(!S.log[d]||(e.t||0)>(S.log[d].t||0)))S.log[d]=e}
+      markMeta();msg.textContent=`Listo: ${n} tarjetas actualizadas desde el respaldo.`}catch(err){msg.textContent='Ese texto no es un respaldo válido de esta app.'}}
+  else if(a==='reset'){if(resetArm>Date.now()){const t=Date.now();for(const id in S.cards){S.cards[id]=[0,0,0,0,0,'n',t];dirty.add(slug(BYID.get(id)?.deck||''))}
+      for(const k of [...dirty])if(!KEYDECK[k]&&k!=='meta')dirty.delete(k);S.sess=null;S.log={};undo=[];resetArm=0;markMeta();location.hash='hoy';render()}
+    else{resetArm=Date.now()+5000;render();setTimeout(()=>{if(view==='ajustes'&&resetArm&&resetArm<=Date.now())render()},5100)}}
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.matches('.dlist input')){const all=[...document.querySelectorAll('.dlist input')];const on=all.filter(x=>x.checked).map(x=>x.dataset.deck);S.settings.decks=on.length===all.length?null:on;S.settings.t=Date.now();markMeta()}
+  else if(t.id==='exam'){S.settings.exam=/^\d{4}-\d\d-\d\d$/.test(t.value)?t.value:'';S.settings.t=Date.now();markMeta()}
+  else if(t.id==='exdeck'){ex.deck=t.value;ex.lim=25;exList()}
+  else if(t.id==='exst'){ex.st=t.value;ex.lim=25;exList()}});
+let qT=null;document.addEventListener('input',e=>{if(e.target.id==='exq'){ex.q=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{ex.lim=25;exList()},180)}});
+document.addEventListener('keydown',e=>{if(view!=='hoy'||e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(live()&&cur()){if(!revealed&&(e.key===' '||e.key==='Enter')){e.preventDefault();revealed=true;render()}
+    else if(revealed&&['1','2','3'].includes(e.key)){e.preventDefault();grade({'1':'i','2':'r','3':'c'}[e.key])}
+    else if(e.key==='u'||e.key==='U')doUndo()}
+  else if(!live()&&e.key==='Enter'&&!e.target.closest('button,a'))start()});
+window.addEventListener('hashchange',route);
+let lastDay=todayStr();setInterval(()=>{if(todayStr()!==lastDay){lastDay=todayStr();undo=[];revealed=false;if(view==='hoy')render()}},60000);
+
+/* ---------- carga ---------- */
+async function loadCards(){let txt;
+  if(window.CARDS_DATA)txt=JSON.stringify(window.CARDS_DATA);
+  else{const r=await fetch('cards.json');if(!r.ok)throw new Error('HTTP '+r.status);
+  if(r.body&&r.body.getReader){const rd=r.body.getReader(),ch=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('#loadmsg').textContent=`Cargando tarjetas… ${Math.round(got/1024)} KB`}txt=await new Blob(ch).text()}
+  else txt=await r.text()}
+  const rows=JSON.parse(txt),count={};for(const r of rows)count[r[1]]=(count[r[1]]||0)+1;
+  DECKS=Object.keys(count).sort((a,b)=>count[b]-count[a]||a.localeCompare(b,'es'));const di={};DECKS.forEach((d,i)=>{di[d]=i;DECKOF[d]=[];KEYDECK[slug(d)]=d});
+  rows.forEach((r,o)=>{const c={id:String(r[0]),deck:String(r[1]),f:String(r[2]),b:String(r[3]),o,di:di[r[1]]};
+    c.txt=norm((c.f+' '+c.b).replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'));CARDS.push(c);BYID.set(c.id,c);DECKOF[c.deck].push(c.id)});
+  $('#total').textContent=fmtN(CARDS.length)}
+loadLocal();
+route();
+const dbP=initDb();
+loadCards().then(()=>{ready=true;render()}).catch(()=>{$('#loadmsg').textContent='No se pudieron cargar las tarjetas. Recarga la página para intentarlo de nuevo.'});
+dbP.then(()=>{if(ready)render()});
+}
+</script>
+</body>
+</html>

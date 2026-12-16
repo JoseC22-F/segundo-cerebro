@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Segundo cerebro</title>
+  <meta name="description" content="Mi centro de control diario: tareas, hábitos y áreas de la vida en un solo lugar.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080a'/%3E%3Cpath d='M14 36c-3-8 3-17 12-17 4-4 14-3 17 3 6 1 9 9 4 13-1 6-8 9-12 6-4 3-10 2-12-3-3 0-6-1-9-2z' fill='%233b9dff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-root="" data-page="inicio">
+<main>
+  <div class="contenedor pagina">
+
+    <!-- ===== Título ===== -->
+    <header class="titulo-pagina">
+      <p class="etiqueta" id="saludo">Hola</p>
+      <h1>Segundo <span>cerebro</span></h1>
+    </header>
+
+    <div class="bloques" id="bloques">
+
+      <!-- ===== Cerebro de tareas ===== -->
+      <section class="bloque cerebro" data-bloque="cerebro" data-nombre="Cerebro de tareas" aria-label="Cerebro de tareas">
+        <div class="cerebro-lienzo">
+          <svg id="cerebro-svg" viewBox="0 0 600 440" role="group" aria-label="Cerebro con las tareas del día">
+            <defs>
+              <radialGradient id="cb-corteza" cx=".36" cy=".28" r=".95">
+                <stop offset="0" stop-color="#7fd8ff"/><stop offset=".32" stop-color="#2f86ff"/><stop offset=".72" stop-color="#1240ad"/><stop offset="1" stop-color="#081f5c"/>
+              </radialGradient>
+              <linearGradient id="cb-cerebelo" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2d7cf2"/><stop offset="1" stop-color="#0a2670"/>
+              </linearGradient>
+              <linearGradient id="cb-tronco" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1f62d6"/><stop offset="1" stop-color="#071b4f"/>
+              </linearGradient>
+              <radialGradient id="cb-luz" cx=".3" cy=".22" r=".6">
+                <stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="cb-aura" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#2f86ff" stop-opacity=".38"/><stop offset=".6" stop-color="#2f86ff" stop-opacity=".1"/><stop offset="1" stop-color="#2f86ff" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="cb-glow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="11"/></filter>
+              <filter id="cb-glow-s" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="4"/></filter>
+              <g id="surcos" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M318 56C306 90 336 112 318 146C306 168 326 190 316 216"/>
+                <path d="M262 52C246 84 276 104 258 134C246 156 266 176 254 204"/>
+                <path d="M372 54C360 88 392 106 372 140C362 162 382 184 372 212"/>
+                <path d="M100 205C130 182 152 204 178 178C200 156 224 176 246 150"/>
+                <path d="M92 160C120 150 136 128 166 126C192 124 208 104 234 100"/>
+                <path d="M130 248C160 234 176 216 210 226C236 234 250 214 276 222"/>
+                <path d="M196 272C250 258 300 262 345 232" stroke-width="4.6"/>
+                <path d="M412 98C438 112 430 140 456 150C480 160 492 140 514 158"/>
+                <path d="M400 162C430 172 440 198 470 198C494 198 508 218 522 216"/>
+                <path d="M382 232C410 226 432 242 454 234C476 228 492 242 514 240"/>
+                <path d="M222 294C252 288 272 298 302 292C322 288 338 294 354 286"/>
+                <path d="M150 128C160 142 176 140 186 152"/>
+                <path d="M282 90C292 104 280 116 290 128"/>
+                <path d="M340 94C350 108 338 120 348 132"/>
+                <path d="M432 70C440 84 458 84 468 96"/>
+                <path d="M290 160C276 172 284 190 270 200"/>
+              </g>
+            </defs>
+
+            <ellipse cx="300" cy="215" rx="300" ry="215" fill="url(#cb-aura)"/>
+            <path class="tronco" fill="url(#cb-tronco)" d="M333 296C337 332 345 366 349 412C361 419 385 419 396 409C389 372 386 340 393 308Z"/>
+            <path class="cerebelo" fill="url(#cb-cerebelo)" d="M393 288C425 278 482 280 507 305C522 330 497 360 457 364C420 368 387 352 384 322C382 306 387 294 393 288Z"/>
+            <g class="pliegues-cerebelo" fill="none" stroke="#9bdcff" stroke-width="2" stroke-linecap="round" opacity=".35">
+              <path d="M398 304C430 296 470 298 498 312"/><path d="M392 322C430 314 474 318 504 330"/><path d="M398 340C430 334 468 338 490 348"/>
+            </g>
+            <use href="#cb-forma" class="aura-pulso" fill="none" stroke="#38bdf8" stroke-width="12" filter="url(#cb-glow)" opacity=".75"/>
+            <path id="cb-forma" fill="url(#cb-corteza)" d="M68 238C52 180 82 118 142 92C190 58 262 40 330 52C395 36 470 62 505 112C540 150 552 215 522 252C505 276 478 284 452 282C420 292 385 292 365 280C340 300 300 318 262 316C228 314 205 300 198 286C170 292 130 284 108 270C86 262 72 252 68 238Z"/>
+            <use href="#cb-forma" fill="url(#cb-luz)"/>
+            <use href="#surcos" stroke="#031033" stroke-width="3.6" opacity=".62"/>
+            <use href="#surcos" stroke="#a9e2ff" stroke-width="1.3" opacity=".4" transform="translate(-1.9 -1.9)"/>
+            <use href="#cb-forma" fill="none" stroke="#a9e2ff" stroke-width="1.8" opacity=".9"/>
+            <path class="brillo" d="M120 130C150 96 215 74 285 72" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".3" filter="url(#cb-glow-s)"/>
+            <g id="puntos-fantasma"></g>
+            <g id="puntos"></g>
+          </svg>
+          <div class="cerebro-tip" id="cerebro-tip" role="status" hidden></div>
+        </div>
+        <p class="cerebro-vacio" id="cerebro-vacio" hidden>Sin tareas por hoy: el cerebro está en calma.</p>
+        <ul class="cerebro-resumen" id="cerebro-resumen" aria-label="Resumen de tareas"></ul>
+      </section>
+
+      <!-- ===== Relojes ===== -->
+      <section class="bloque relojes vidrio" data-bloque="relojes" data-nombre="Relojes" aria-label="Hora">
+        <article class="reloj reloj-principal" aria-label="Hora en Bogotá">
+          <header class="reloj-cab"><span class="etiqueta">Bogotá</span><span class="gmt">GMT−5</span></header>
+          <div class="digital" data-tz="America/Bogota" role="timer" aria-label="Hora en Bogotá"></div>
+        </article>
+        <div class="relojes-pequenos">
+          <article class="reloj reloj-pequeno" aria-label="Hora en Roma">
+            <header class="reloj-cab"><span class="etiqueta">Roma</span><span class="gmt" data-dif="Europe/Rome"></span></header>
+            <div class="digital" data-tz="Europe/Rome" role="timer" aria-label="Hora en Roma"></div>
+          </article>
+          <article class="reloj reloj-pequeno" aria-label="Hora en Londres">
+            <header class="reloj-cab"><span class="etiqueta">Londres</span><span class="gmt" data-dif="Europe/London"></span></header>
+            <div class="digital" data-tz="Europe/London" role="timer" aria-label="Hora en Londres"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== Fecha · clima · dólar · euro ===== -->
+      <section class="bloque franja-bloque" data-bloque="franja" data-nombre="Fecha, clima y divisas" aria-label="Fecha, clima y divisas">
+        <div class="franja" id="franja">
+
+          <article class="tarjeta fecha vidrio" data-bloque="fecha" data-nombre="Fecha" aria-label="Fecha de hoy">
+            <p class="etiqueta">Hoy</p>
+            <div class="fecha-cuerpo">
+              <span class="fecha-numero" id="cal-numero">—</span>
+              <strong id="cal-semana">—</strong>
+              <span class="fecha-mes" id="cal-mes-anio">—</span>
+            </div>
+          </article>
+
+          <article class="tarjeta clima vidrio" id="clima" data-bloque="clima" data-nombre="Clima" aria-label="Clima">
+            <header class="tj-cab">
+              <div>
+                <p class="etiqueta">Clima ahora</p>
+                <h2 id="clima-lugar">Buscando ubicación…</h2>
+              </div>
+              <button type="button" class="btn suave pequeno icono-btn" id="clima-ubicar" title="Usar mi ubicación" aria-label="Usar mi ubicación">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
+              </button>
+            </header>
+            <div class="clima-ahora">
+              <div class="clima-icono" id="clima-icono"></div>
+              <div>
+                <div class="clima-temp"><span id="clima-temp">–</span><sup>°C</sup></div>
+                <p class="clima-desc" id="clima-desc">Cargando…</p>
+              </div>
+              <dl class="clima-datos">
+                <div><dt>Sensación</dt><dd id="clima-sens">–</dd></div>
+                <div><dt>Mín / Máx</dt><dd id="clima-rango">–</dd></div>
+                <div><dt>Humedad</dt><dd id="clima-hum">–</dd></div>
+                <div><dt>Viento</dt><dd id="clima-viento">–</dd></div>
+              </dl>
+            </div>
+            <figure class="clima-grafica">
+              <figcaption class="etiqueta">Próximas 24 horas</figcaption>
+              <svg id="clima-svg" viewBox="0 0 560 130" preserveAspectRatio="none" role="img" aria-label="Temperatura de las próximas 24 horas"></svg>
+            </figure>
+            <div class="clima-avisos">
+              <h3 class="etiqueta">Cambios a considerar</h3>
+              <ul id="clima-avisos"><li class="aviso neutro">Cargando pronóstico…</li></ul>
+            </div>
+          </article>
+
+          <article class="tarjeta divisa vidrio" data-bloque="usd" data-nombre="Dólar" data-moneda="usd" aria-label="Tasa del dólar">
+            <header class="tj-cab"><p class="etiqueta">Dólar · USD</p><span class="par">USD / COP</span></header>
+            <div class="divisa-valor"><span class="simbolo">$</span><span class="num" data-v>—</span></div>
+            <p class="divisa-sub">pesos colombianos por 1 dólar</p>
+            <div class="divisa-pie"><span class="var" data-var>—</span><span class="act" data-act></span></div>
+          </article>
+
+          <article class="tarjeta divisa vidrio" data-bloque="eur" data-nombre="Euro" data-moneda="eur" aria-label="Tasa del euro">
+            <header class="tj-cab"><p class="etiqueta">Euro · EUR</p><span class="par">EUR / COP</span></header>
+            <div class="divisa-valor"><span class="simbolo">€</span><span class="num" data-v>—</span></div>
+            <p class="divisa-sub">pesos colombianos por 1 euro</p>
+            <div class="divisa-pie"><span class="var" data-var>—</span><span class="act" data-act></span></div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== Frase ===== -->
+      <section class="bloque frase-bloque" data-bloque="frase" data-nombre="Frase" aria-label="Frase del día">
+        <figure class="frase" id="frase">
+          <blockquote id="frase-texto"></blockquote>
+          <figcaption id="frase-autor"></figcaption>
+          <div class="frase-nav" id="frase-nav" hidden>
+            <button type="button" class="nav-frase" id="frase-prev" aria-label="Frase anterior">‹</button>
+            <span id="frase-pos">1 / 1</span>
+            <button type="button" class="nav-frase" id="frase-next" aria-label="Frase siguiente">›</button>
+          </div>
+        </figure>
+        <div class="frase-gestion" id="frase-gestion">
+          <p class="etiqueta">Mis frases</p>
+          <ul class="frase-lista" id="frase-lista"></ul>
+          <form class="frase-edicion" id="frase-form">
+            <label for="frase-input" class="etiqueta" id="frase-form-titulo">Agregar frase</label>
+            <textarea id="frase-input" rows="3" maxlength="600" placeholder="Escribe la frase…"></textarea>
+            <input id="frase-autor-input" type="text" maxlength="80" placeholder="Autor o nota (opcional)" aria-label="Autor o nota">
+            <div class="frase-botones">
+              <button class="btn pequeno" type="submit" id="frase-guardar">Agregar</button>
+              <button class="btn suave pequeno" type="button" id="frase-cancelar" hidden>Cancelar edición</button>
+              <span class="guardado" id="frase-ok" role="status"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </div>
+    <div class="ocultos" id="ocultos-bloques" hidden></div>
+  </div>
+</main>
+
+<footer class="pie contenedor">Segundo cerebro</footer>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>
